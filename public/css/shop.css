@@ -1,0 +1,334 @@
+/* Dream Shop — equal image frames, clean crop */
+
+/* Product card on shop / buy (grid) */
+.product-card {
+  overflow: hidden;
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  transition: box-shadow 0.15s ease;
+}
+
+.product-card:hover {
+  box-shadow: 0 0.35rem 1rem rgba(0, 0, 0, 0.12);
+}
+
+/* Clickable product image on Shop */
+.product-img-link {
+  display: block;
+  color: inherit;
+  cursor: pointer;
+}
+
+.product-img-link:hover .product-img-frame {
+  opacity: 0.92;
+}
+
+.product-img-link:hover .product-img-frame img {
+  transform: scale(1.04);
+}
+
+.product-img-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1; /* equal square for every product */
+  background: #e9ecef;
+  border-bottom: 1px solid #dee2e6;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.product-img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* clean crop, fills frame evenly */
+  object-position: center center;
+  display: block;
+  border: 0;
+  border-radius: 0;
+  background: #e9ecef;
+  transition: transform 0.2s ease;
+}
+
+.product-img-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #adb5bd;
+  border: 0;
+  border-radius: 0;
+  background: #f1f3f5;
+}
+
+/* Table thumbnail — equal size + equal border */
+.thumb-frame {
+  width: 64px;
+  height: 64px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 0.4rem;
+  padding: 3px;
+  overflow: hidden;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+.thumb-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  border-radius: 0.25rem;
+  background: #fff;
+}
+
+/* Product detail large image (buy / sale) */
+.product-detail-frame {
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 1 / 1;
+  background: #e9ecef;
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  padding: 0;
+  display: block;
+  overflow: hidden;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.product-detail-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* clean crop on detail view */
+  object-position: center center;
+  display: block;
+  border: 0;
+  border-radius: 0;
+  background: #e9ecef;
+}
+
+.product-detail-frame .product-img-placeholder {
+  border-radius: 0.5rem;
+}
+
+/* Form image preview (create/edit) */
+.img-preview-frame {
+  width: 180px;
+  height: 180px;
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.img-preview-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  border: 1px solid #e9ecef;
+  border-radius: 0.35rem;
+  background: #fff;
+}
+
+/* User avatar circle — equal size */
+.avatar-frame {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #dee2e6;
+  border-radius: 50%;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f9fa;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+.avatar-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.avatar-frame-lg {
+  width: 72px;
+  height: 72px;
+}
+
+/* Low-stock notification bell in navbar */
+.low-stock-notify-btn {
+  font-size: 1.1rem;
+  padding-right: 0.85rem !important;
+}
+
+.low-stock-notify-btn .low-stock-badge {
+  font-size: 0.65rem;
+  min-width: 1.15rem;
+  padding: 0.25em 0.4em;
+  animation: low-stock-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes low-stock-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.12); }
+}
+
+/* Low-stock product rows on Stock page */
+tr.low-stock-row {
+  background-color: #dc3545 !important;
+  color: #fff !important;
+}
+
+tr.low-stock-row td {
+  background-color: #dc3545 !important;
+  color: #fff !important;
+  border-color: #c82333 !important;
+  vertical-align: middle;
+}
+
+tr.low-stock-row .low-stock-msg {
+  display: inline-block;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+
+/* Brief flash when arriving from notification button */
+tr.low-stock-row.low-stock-flash {
+  animation: low-stock-flash 1.2s ease-in-out 2;
+}
+
+@keyframes low-stock-flash {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.25); }
+}
+
+/* Add Stock page — product checkbox list */
+.product-check-list {
+  max-height: 18rem;
+  overflow-y: auto;
+  background: #fff;
+}
+
+.product-check-group-label {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.product-check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  margin: 0;
+  border-bottom: 1px solid #f1f3f5;
+  cursor: pointer;
+  user-select: none;
+}
+
+.product-check-item:last-child {
+  border-bottom: 0;
+}
+
+.product-check-item:hover {
+  background: #f8f9fa;
+}
+
+.product-check-item.is-checked {
+  background: #e7f1ff;
+}
+
+.product-check-item.low-stock-item {
+  background: #fff5f5;
+}
+
+.product-check-item.low-stock-item.is-checked {
+  background: #f8d7da;
+}
+
+.product-check-item .product-check {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.product-check-name {
+  flex: 1;
+  font-weight: 500;
+}
+
+.product-check-meta {
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.low-stock-select-hint {
+  display: inline-block;
+  background-color: #dc3545;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.35rem;
+}
+
+/* Keep old select styles if used elsewhere */
+select.product-select-low-stock option.low-stock-option,
+select.product-select-low-stock option[data-low-stock="1"] {
+  background-color: #dc3545 !important;
+  color: #fff !important;
+  font-weight: 700;
+}
+
+select.product-select-low-stock.is-low-stock-selected {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+  background-color: #fff5f5;
+}
+
+/* Bank QR on invoice / admin */
+.qr-bank-img {
+  max-width: 220px;
+  max-height: 220px;
+  object-fit: contain;
+}
+
+@media print {
+  .sb-topnav,
+  #layoutSidenav_nav,
+  .btn,
+  footer {
+    display: none !important;
+  }
+  #layoutSidenav_content {
+    margin: 0 !important;
+  }
+}
